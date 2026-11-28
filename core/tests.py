@@ -90,7 +90,7 @@ class ModelsComprehensiveTestCase(TestCase):
         )
         self.assertEqual(survey.title, "Опитування про якість навчання")
         self.assertEqual(str(survey), "Опитування про якість навчання")
-        self.assertFalse(survey.completed)
+        self.assertEqual(survey)
 
         question_text = "Чи подобається вам формат лекцій?"
         page = SurveyPage.objects.create(
@@ -264,7 +264,10 @@ class EducationalPlatformFormsTestCase(TestCase):
         self.assertTrue(form.is_valid())
 
     def test_survey_page_form(self):
-        form_data = {'question': 'Вам подобається меню?'}
+        form_data = {
+            'question': 'Вам подобається меню?',
+            'order': 1
+        }
         form = SurveyPageForm(data=form_data)
         self.assertTrue(form.is_valid())
 
