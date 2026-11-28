@@ -37,7 +37,7 @@ from .forms import (
     PortfolioForm, PortfolioItemForm, PortfolioAttachmentForm
 )
 
-#Models
+# Models
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class ModelsComprehensiveTestCase(TestCase):
@@ -238,7 +238,7 @@ class ModelsComprehensiveTestCase(TestCase):
         self.assertEqual(str(attachment), "Веб-додаток на Django - file")
         self.assertEqual(item.attachments.count(), 1)
 
-#Views
+# Views
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class EducationalViewsRequestFactoryTestCase(TestCase):
@@ -516,7 +516,7 @@ class EducationalViewsRequestFactoryTestCase(TestCase):
         req_del.user = self.teacher
         del_view = PortfolioAttachmentDeleteView.as_view(success_url='/core/portfolio/')
 
-#Forms
+# Forms
 
 class EducationalPlatformFormsTestCase(TestCase):
 
@@ -703,7 +703,7 @@ class EducationalPlatformFormsTestCase(TestCase):
         )
         self.assertTrue(att_valid_img.is_valid())
 
-#Urls
+# Urls
 
 class UrlsComprehensiveTestCase(TestCase):
 
