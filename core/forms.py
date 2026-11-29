@@ -111,7 +111,6 @@ class VoteForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.fields['option'].queryset = poll.options.all()
 
-
 class GalleryItemForm(forms.ModelForm):
     class Meta:
         model = GalleryItem
